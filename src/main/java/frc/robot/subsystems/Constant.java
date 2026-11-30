@@ -6,6 +6,6 @@ public class Constant {
    Public class FootballIntakeConstants {
         public static final double horizontalMotorSpeed = 1;
         public static final double verticalMotorSpeed = 2;
-        public static final CANBus canBus = CANBus.CAN1;
+        public static final CANBus canBus =  new CANBus ("rio");
     } 
 }
