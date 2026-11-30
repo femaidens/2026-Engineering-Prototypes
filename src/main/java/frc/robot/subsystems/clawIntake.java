@@ -16,4 +16,7 @@ public class clawIntake extends SubsystemBase{
     }
 
     //methods or commands
+    public Command setSpeed(){
+        return this.run(() -> mainMotor.set(Constants.mainMotorSpeed));
+    }
 }
