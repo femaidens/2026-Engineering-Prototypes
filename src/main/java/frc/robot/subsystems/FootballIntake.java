@@ -1,18 +1,23 @@
 package frc.robot.subsystems;
 
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import edu.wpi.first.wpilibj2.command.Command;
+import frc.robot.Constants;
+import frc.robot.ports.Ports;
+import frc.robot.RobotContainer;
 
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.NeutralModeValue;
 
 
-public class FootballInatke extents SubsystemBase {
+
+public class FootballIntake extends SubsystemBase {
 
     private final TalonFX horizontalMotor;
     private final TalonFX verticalMotor;
 
-    public FootballInatake() {
+    public FootballIntake() {
         horizontalMotor = new TalonFX(//port and Can ID);
         verticalMotor = new TalonFX(//port and Can ID));
         configureTalonMotor (horizontalMotor, NeutralModeValue.Coast);
@@ -26,8 +31,8 @@ public class FootballInatke extents SubsystemBase {
     }
 
     public  void runFootballInatke() {
-        horizontalMotor.set(speed:0.5);
-        verticalMotor.set(speed:0.5);
+        horizontalMotor.set(Constants.FootballIntakeConstants.horizontalMotorSpeed);
+        verticalMotor.set(Constants.FootballIntakeConstants.verticalMotorSpeed);
     }
 
     public Command runFootballInatkeCMD(){
@@ -35,8 +40,8 @@ public class FootballInatke extents SubsystemBase {
     }
 
     public  void reverseFootballInatke() {
-        horizontalMotor.set(-0.5);
-        verticalMotor.set(-0.5);
+        horizontalMotor.set(-Constants.FootballIntakeConstants.horizontalMotorSpeed);
+        verticalMotor.set(-Constants.FootballIntakeConstants.verticalMotorSpeed);
     
     }
     public Command reverseFootballInatkeCMD() {
