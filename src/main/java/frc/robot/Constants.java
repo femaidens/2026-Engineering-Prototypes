@@ -16,4 +16,11 @@ public final class Constants {
   public static class OperatorConstants {
     public static final int kDriverControllerPort = 0;
   }
+
+  public static class ClawConstants {
+    public static final int CLAW_CURRENT_LIMIT = 0;
+    public static final int CLAW_OPEN_SPEED = 0.5;
+    public static final int CLAW_CLOSE_SPEED = -0.5;
+
+  }
 }
