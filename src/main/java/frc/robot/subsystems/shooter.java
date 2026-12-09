@@ -11,7 +11,7 @@ public class shooter extends SubsystemBase{
         shootermotor = new TalonFX motor (Ports.Shooter.SHOOTERMOTOR);
         anglemotor = new TalonFX motor (Port.Shooter.ANGLEMOTOR);
         angleEncoder = new DutyCycleEncoder();
-        PIDCon
+    
 
 
         anglemotorConfig = new TalonFXconfiguration()
@@ -22,14 +22,6 @@ public class shooter extends SubsystemBase{
         shootermotorConfig = new TalonFXconfiguration()
         shooterMotorConfig.MotorOutput.NeutralMode = NeutralModeValue.angleConstants
         shootermotor.getConfiguration.apply(shooterMotorConfig)
-
-        private void shooterPID(){
-
-        }
-
-        private Command shooterSpeed(){
-            Return this.run(() -> shooterMotor.set(shooterConstants.SHOOTER_MOTOR))
-        }
         
         private Command shooterStart(){
             Return this.run((0) -> shooter.set(shooterConstants.SHOOTER_MOTOR))
