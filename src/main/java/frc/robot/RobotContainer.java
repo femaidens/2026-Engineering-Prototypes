@@ -14,6 +14,26 @@ import edu.wpi.first.wpilibj2.command.button.Trigger;
 
 
 public class RobotContainer {
+    
+    private final Claw claw = new Claw(); 
+    
+    private final CommandXboxController operJoy =
+        new CommandXboxController(OperatorConstants.OPERATOR_PORT);
+  
+    private final CommandXboxController m_driverController =
+        new CommandXboxController(Constants.IntakeConstants.kDriverControllerPort);
+  
+    public RobotContainer() {
+      configureBindings();
+    }
 
+    private void configureBindings() {
+
+        operJoy.povRight().whileTrue(claw.openCmd());
+        operJoy.povLeft().whileTrue(claw.closeCmd());
+        operJoy.start().onTrue(claw.stopCmd());
+
+    }
 
 }
+    

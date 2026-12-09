@@ -51,7 +51,7 @@ private final TalonFX motor;
         }
 
         public Command stopCmd() {
-            return this.run(() -> stop());
+            return this.runOnce(() -> stop());
         }
 
         public Command openCmd() {
