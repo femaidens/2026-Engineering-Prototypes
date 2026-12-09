@@ -27,7 +27,7 @@ public class RobotContainer {
   private void configureBindings() {
   
     operJoy.b().whileTrue(FootballIntake.runFootballIntakeCMD()).whileFalse(FootballIntake.stopFootballIntakeCMD());
-    operJoy.a().whileTrue(FootballIntake.reverseFootballIntakeCMD()).whileFalse(FootballIntake.stopFootballIntakeCMD());;
+    operJoy.a().whileTrue(FootballIntake.reverseFootballIntakeCMD()).whileFalse(FootballIntake.stopFootballIntakeCMD());
   
 
   }

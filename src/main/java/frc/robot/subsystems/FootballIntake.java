@@ -18,8 +18,8 @@ public class FootballIntake extends SubsystemBase {
     private final TalonFX verticalMotor;
 
     public FootballIntake() {
-        horizontalMotor = new TalonFX(//port and Can ID);
-        verticalMotor = new TalonFX(//port and Can ID));
+        horizontalMotor = new TalonFX(Ports.FootballIntake.HORIZONTAL_MOTOR, Constants.FootballIntakeConstants.canbus);
+        verticalMotor = new TalonFX(Ports.FootballIntake.VERTICAL_MOTOR, Constants.FootballIntakeConstants.canbus);
         configureTalonMotor (horizontalMotor, NeutralModeValue.Coast);
         configureTalonMotor (verticalMotor, NeutralModeValue.Coast );
 
