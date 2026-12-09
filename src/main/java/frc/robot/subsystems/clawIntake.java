@@ -19,9 +19,9 @@ public class clawIntake extends SubsystemBase{
 
     public clawIntake(){
         //Add ports and channel
-        absoluteEncoder = new DutyCycleEncoder(port, canid);
+        absoluteEncoder = new DutyCycleEncoder();
         mainMotor = new TalonFX(port, canid);
-        PID = new PIDController(Constants.kP, Constants.kI, Constants.kD);
+        PID = new PIDController(Constants.clawIntake.kP, Constants.clawIntake.kI, Constants.clawIntake.kD);
 
         mainMotorConfig = new TalonFXConfiguration();
         mainMotorConfig.MotorOutput.NeutralMode = NeutralModeValue.Brake;
@@ -35,14 +35,14 @@ public class clawIntake extends SubsystemBase{
 
     //runs the motor at the speed as long as the motor is not open beyond the set encoder value where the claws align the holes
     public void setOpen(){
-        while(getEncoder() < Constants.stopOpen){
-            mainMotor.set(Constants.mainMotorSpeed);
+        while(getEncoder() < Constants.clawIntake.stopOpen){
+            mainMotor.set(Constants.clawIntake.mainMotorSpeed);
         }
     }
 
     public void setClose(){
-        while(getEncoder() > Constants.stopClose){
-            mainMotor.set(-Constants.mainMotorSpeed);
+        while(getEncoder() > Constants.clawIntake.stopClose){
+            mainMotor.set(-Constants.clawIntake.mainMotorSpeed);
         }
     }
 
