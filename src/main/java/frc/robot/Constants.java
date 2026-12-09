@@ -25,5 +25,7 @@ public final class Constants {
     public static final double kP = 6.7;
     public static final double kI = 6.7;
     public static final double kD = 6.7;
+
+    public static final int canID = 1;
   }
 }

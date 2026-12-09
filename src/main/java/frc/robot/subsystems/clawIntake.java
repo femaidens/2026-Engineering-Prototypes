@@ -20,7 +20,7 @@ public class clawIntake extends SubsystemBase{
     public clawIntake(){
         //Add ports and channel
         absoluteEncoder = new DutyCycleEncoder();
-        mainMotor = new TalonFX(port, canid);
+        mainMotor = new TalonFX(Ports.clawIntake.port, Constants.clawIntake.canID);
         PID = new PIDController(Constants.clawIntake.kP, Constants.clawIntake.kI, Constants.clawIntake.kD);
 
         mainMotorConfig = new TalonFXConfiguration();
@@ -64,7 +64,7 @@ public class clawIntake extends SubsystemBase{
     }
 
     public Command stopClawCmd(){
-        return this.run(() -> mainMotor.set(0));
+        return this.runOnce(() -> mainMotor.set(0));
     }
 
     @Override
