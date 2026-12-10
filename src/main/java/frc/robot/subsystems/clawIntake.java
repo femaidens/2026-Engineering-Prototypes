@@ -12,38 +12,35 @@ import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 
 public class clawIntake extends SubsystemBase{
-    private final TalonFX mainMotor;
+    private final SparkMax mainMotor;
     private final DutyCycleEncoder absoluteEncoder;
     private final PIDController PID;
-    private final TalonFXConfiguration mainMotorConfig;
+    private final SparkMaxConfig mainMotorConfig;
 
     public clawIntake(){
         //Add ports and channel
         absoluteEncoder = new DutyCycleEncoder();
-        mainMotor = new TalonFX(Ports.clawIntake.port, Constants.clawIntake.canID);
+        mainMotor = new SparkMax(Ports.clawIntake.port, SparkLowLevel.MotorType.kBrushless);
         PID = new PIDController(Constants.clawIntake.kP, Constants.clawIntake.kI, Constants.clawIntake.kD);
 
-        mainMotorConfig = new TalonFXConfiguration();
-        mainMotorConfig.MotorOutput.NeutralMode = NeutralModeValue.Brake;
-        mainMotor.getConfigurator().apply(mainMotorConfig);
+        mainMotorConfig = new SparkMaxConfig();
+        //motorConfig.smartCurrentLimit(Constants.clawIntake.CURRENT_LIMIT);
+        mainMotorConfig.idleMode(IdleMode.kBrake); // prevent coral from slipping out of outtake
+        mainMotor.configure(mainMotorConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
     }
 
     //gets the value of the encoder
-    public double getEncoder(){
-        return absoluteEncoder.get();
-    }
+    // public double getEncoder(){
+    //     return absoluteEncoder.get();
+    // }
 
     //runs the motor at the speed as long as the motor is not open beyond the set encoder value where the claws align the holes
     public void setOpen(){
-        while(getEncoder() < Constants.clawIntake.stopOpen){
             mainMotor.set(Constants.clawIntake.mainMotorSpeed);
-        }
     }
 
     public void setClose(){
-        while(getEncoder() > Constants.clawIntake.stopClose){
             mainMotor.set(-Constants.clawIntake.mainMotorSpeed);
-        }
     }
 
     public void setOpenPID(double setpoint){
