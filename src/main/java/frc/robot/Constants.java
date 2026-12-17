@@ -16,4 +16,16 @@ public final class Constants {
   public static class OperatorConstants {
     public static final int kDriverControllerPort = 0;
   }
+
+  public static class clawIntake{
+    public static final double stopOpen = 0.0;
+    public static final double mainMotorSpeed = 0.1;
+    public static final double stopClose = 0.0;
+
+    public static final double kP = 0;
+    public static final double kI = 0;
+    public static final double kD = 0;
+
+    public static final int canID = 1;
+  }
 }
