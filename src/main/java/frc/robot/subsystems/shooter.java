@@ -15,36 +15,38 @@ public class shooter extends SubsystemBase{
         private final TalonFXConfiguration shootermotor;
         private final TalonFXConfiguration anglemotor;
         private final DutyCycleEncoder angleEncoder:
-        private final PIDController PID;
+        private final ShooterPIDController PID;
 }
 
     public class shooter{
         shootermotor = new TalonFX motor (Ports.Shooter.SHOOTERMOTOR);
         anglemotor = new TalonFX motor (Port.Shooter.ANGLEMOTOR);
-        angleEncoder = new DutyCycleEncoder();
-    
-
+        angleEncoder = new DutyCycleEncoder(Port.Shooter.ANGLEMOTOR);
+        PID = new ShooterPIDController(Constants.clawIntake.kP,Constants.clawIntake.kI,Constants.clawIntake.kD);
 
         anglemotorConfig = new TalonFXconfiguration()
         angleMotorConfig.MotorOutput.NeutralMode = NeutralModeValue.break
         anglemotor.getConfiguration.apply(angleMotorConfig)
 
-
         shootermotorConfig = new TalonFXconfiguration()
         shooterMotorConfig.MotorOutput.NeutralMode = NeutralModeValue.angleConstants
         shootermotor.getConfiguration.apply(shooterMotorConfig)
+
+
         
         private Command shooterStart(){
-            Return this.run((0) -> shooter.set(shooterConstants.SHOOTER_MOTOR))
+            Return this.run((0) -> shooter.set(shooterConstants.SHOOTER_MOTOR));
         }
         
         private Command shooterStop(){
-            Return this.run(shooter.set(shooterConstants.SHOOTER_MOTOR) -> (0))
+            Return this.run(shooter.set(shooterConstants.SHOOTER_MOTOR) -> (0));
         }
 
         private Command setAngle(){
-            Return this.run(() -> angleMotor.set(angleConstants.ANGLE_MOTOR))
+            Return this.run(() -> angleMotor.set(angleConstants.ANGLE_MOTOR));
         }
+        @Override
+        
     }
 
     

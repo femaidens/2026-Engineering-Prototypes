@@ -16,8 +16,11 @@ public final class Constants {
   public static class OperatorConstants {
     public static final int kDriverControllerPort = 0;
 
-    public static final shootermotor = 3;
-    public static final anglemotor = 3;
-    public static final 
+    public static final int shootermotor = 3;
+    public static final int anglemotor = 3;
+    
+    public static final double kP = 0.5
+    public static final double kP = 0.3
+    public static final double kP = 0.2
   }
 }
