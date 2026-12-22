@@ -18,9 +18,9 @@ public final class Constants {
 
     public static final int shootermotor = 3;
     public static final int anglemotor = 3;
-    
-    public static final double kP = 0.5
-    public static final double kP = 0.3
-    public static final double kP = 0.2
+
+    public static final double kP = 0.5;
+    public static final double kP = 0.3;
+    public static final double kP = 0.2;
   }
 }
