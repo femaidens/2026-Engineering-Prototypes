@@ -14,7 +14,7 @@ public class shooter extends SubsystemBase{
         private final TalonFX anglemotor;
         private final TalonFXConfiguration shootermotor;
         private final TalonFXConfiguration anglemotor;
-        private final DutyCycleEncoder angleEncoder:
+        private final DutyCycleEncoder angleEncoder;
         private final ShooterPIDController PID;
 }
 
@@ -45,8 +45,10 @@ public class shooter extends SubsystemBase{
         private Command setAngle(){
             Return this.run(() -> angleMotor.set(angleConstants.ANGLE_MOTOR));
         }
-        @Override
-        
+
+        Override
+        public void periodic() {
+        }
     }
 
     
