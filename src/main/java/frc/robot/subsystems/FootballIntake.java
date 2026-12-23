@@ -18,17 +18,24 @@ public class FootballIntake extends SubsystemBase {
     private final SparkMax verticalMotor;
 
     public FootballIntake() {
-        horizontalMotor = new SparkMax(Ports.FootballIntake.HORIZONTAL_MOTOR, Constants.FootballIntakeConstants.canbus);
-        verticalMotor = new SparkMax(Ports.FootballIntake.VERTICAL_MOTOR, Constants.FootballIntakeConstants.canbus);
-        configureSparkMaxMotor (horizontalMotor, NeutralModeValue.Coast);
-        configureSparkMaxMotor (verticalMotor, NeutralModeValue.Coast );
+        horizontalMotor = new SparkMax(Ports.FootballIntake.HORIZONTAL_MOTOR, SparkLowLevel.MotorType.kBrushless);
+        verticalMotor = new SparkMax(Ports.FootballIntake.VERTICAL_MOTOR, SparkLowLevel.MotorType.kBrushless);
+        // configureSparkMaxMotor (horizontalMotor, NeutralModeValue.Coast);
+        // configureSparkMaxMotor (verticalMotor, NeutralModeValue.Coast );
+        horizontalMotor = new SparkMaxConfig();
+        horizontalMotor.idleMode(IdleMode.kCoast);
+        horizontalMotor.configure(horizontalMotorConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
+
+        verticalMotor = new SparkMaxConfig();
+        verticalMotor.idleMode(IdleMode.kCoast);
+        verticalMotor.configure(verticalMotorConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
 
     }
-    public static void configureSparkMaxMotor(SparkMax motor,  NeutralModeValue mode) {
-        SparkMaxConfiguration config = new SparkMaxConfiguration();
-        config.MotorOutput.NeutralMode = mode;
-        motor.getConfigurator().apply(config);
-    }
+    // public static void configureSparkMaxMotor(SparkMax motor,  NeutralModeValue mode) {
+    //     SparkMaxConfiguration config = new SparkMaxConfiguration();
+    //     config.MotorOutput.NeutralMode = mode;
+    //     motor.getConfigurator().apply(config);
+    // }
 
     public  void runFootballInatke() {
         horizontalMotor.set(Constants.FootballIntakeConstants.horizontalMotorSpeed);
