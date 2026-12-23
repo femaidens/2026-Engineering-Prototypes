@@ -17,19 +17,19 @@ public class RobotContainer {
   
   private final FootballIntake FootballIntake = new FootballIntake();
 
-  private final CommandXboxController m_driverController =
-      new CommandXboxController(OperatorConstants.kDriverControllerPort);
+      private final CommandXboxController operJoy =
+      new CommandXboxController(OperatorConstants.OPERATOR_PORT);
+  
 
   public RobotContainer() {
     configureBindings();
   }
 
   private void configureBindings() {
-  
+
     operJoy.b().whileTrue(FootballIntake.runFootballIntakeCMD()).whileFalse(FootballIntake.stopFootballIntakeCMD());
     operJoy.a().whileTrue(FootballIntake.reverseFootballIntakeCMD()).whileFalse(FootballIntake.stopFootballIntakeCMD());
   
-
   }
 
   /**

@@ -6,26 +6,26 @@ import frc.robot.Constants;
 import frc.robot.ports.Ports;
 import frc.robot.RobotContainer;
 
-import com.ctre.phoenix6.configs.TalonFXConfiguration;
-import com.ctre.phoenix6.hardware.TalonFX;
+import com.ctre.phoenix6.configs.SparkMaxConfiguration;
+import com.ctre.phoenix6.hardware.SparkMax;
 import com.ctre.phoenix6.signals.NeutralModeValue;
 
 
 
 public class FootballIntake extends SubsystemBase {
 
-    private final TalonFX horizontalMotor;
-    private final TalonFX verticalMotor;
+    private final SparkMax horizontalMotor;
+    private final SparkMax verticalMotor;
 
     public FootballIntake() {
-        horizontalMotor = new TalonFX(Ports.FootballIntake.HORIZONTAL_MOTOR, Constants.FootballIntakeConstants.canbus);
-        verticalMotor = new TalonFX(Ports.FootballIntake.VERTICAL_MOTOR, Constants.FootballIntakeConstants.canbus);
-        configureTalonMotor (horizontalMotor, NeutralModeValue.Coast);
-        configureTalonMotor (verticalMotor, NeutralModeValue.Coast );
+        horizontalMotor = new SparkMax(Ports.FootballIntake.HORIZONTAL_MOTOR, Constants.FootballIntakeConstants.canbus);
+        verticalMotor = new SparkMax(Ports.FootballIntake.VERTICAL_MOTOR, Constants.FootballIntakeConstants.canbus);
+        configureSparkMaxMotor (horizontalMotor, NeutralModeValue.Coast);
+        configureSparkMaxMotor (verticalMotor, NeutralModeValue.Coast );
 
     }
-    public static void configureTalonMotor(TalonFX motor,  NeutralModeValue mode) {
-        TalonFXConfiguration config = new TalonFXConfiguration();
+    public static void configureSparkMaxMotor(SparkMax motor,  NeutralModeValue mode) {
+        SparkMaxConfiguration config = new SparkMaxConfiguration();
         config.MotorOutput.NeutralMode = mode;
         motor.getConfigurator().apply(config);
     }
@@ -55,6 +55,6 @@ public class FootballIntake extends SubsystemBase {
     }
 
     public Command stopFootballInatkeCMD() {
-        return this.run (()->stopFootballInatke());
+        return this.run (()-> stopFootballInatke());
     }
 }
