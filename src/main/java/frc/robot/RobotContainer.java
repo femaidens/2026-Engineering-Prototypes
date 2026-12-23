@@ -15,7 +15,7 @@ import edu.wpi.first.wpilibj2.command.button.CommandJoystick;
 
 public class RobotContainer {
   
-  private final FootballIntake FootballIntake = new FootballIntake();
+  private final FootballIntake footballIntake = new FootballIntake();
 
       private final CommandXboxController operJoy =
       new CommandXboxController(OperatorConstants.OPERATOR_PORT);
@@ -27,8 +27,8 @@ public class RobotContainer {
 
   private void configureBindings() {
 
-    operJoy.b().whileTrue(FootballIntake.runFootballIntakeCMD()).whileFalse(FootballIntake.stopFootballIntakeCMD());
-    operJoy.a().whileTrue(FootballIntake.reverseFootballIntakeCMD()).whileFalse(FootballIntake.stopFootballIntakeCMD());
+    operJoy.b().whileTrue(footballIntake.runFootballIntakeCMD()).whileFalse(footballIntake.stopFootballIntakeCMD());
+    operJoy.a().whileTrue(footballIntake.reverseFootballIntakeCMD()).whileFalse(footballIntake.stopFootballIntakeCMD());
   
   }
 
