@@ -6,47 +6,53 @@ import edu.wpi.first.wpilibj.motorcontrol.PWMMotorController;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import com.ctre.phoenix6.signals.NeutralModeValue;
-
+import com.revrobotics.spark.SparkMax;
+import com.revrobotics.spark.config.SparkMaxConfig;
+import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
+import com.revrobotics.spark.SparkLowLevel;
+import com.revrobotics.spark.SparkBase.PersistMode;
+import com.revrobotics.spark.SparkBase.ResetMode;
 
 
 public class shooter extends SubsystemBase{
-        private final TalonFX shootermotor;
-        private final TalonFX anglemotor;
-        private final TalonFXConfiguration shootermotor;
-        private final TalonFXConfiguration anglemotor;
+        private final SparkMax shooterMotor;
+        private final SparkMax angleMotor;
+        private final SparkMaxConfiguration shooterMotor;
+        private final SparkMaxConfiguration angleMotor;
         private final DutyCycleEncoder angleEncoder;
         private final ShooterPIDController PID;
+        private final SparkMaxConfig mainMotorConfig;
 }
 
     public class shooter{
-        shootermotor = new TalonFX motor (Ports.Shooter.SHOOTERMOTOR);
-        anglemotor = new TalonFX motor (Port.Shooter.ANGLEMOTOR);
-        angleEncoder = new DutyCycleEncoder(Port.Shooter.ANGLEMOTOR);
+        shooterMotor = new SparkMax(Ports.Shooter.shooterMotor, SparkLowLevel.MotorType.kBrushless);
+        angleMotor = new SparkMax(Ports.Shooter.angleMotor, SparkLowLevel.MotorType.kBrushless);
+        angleEncoder = new DutyCycleEncoder();
         PID = new ShooterPIDController(Constants.clawIntake.kP,Constants.clawIntake.kI,Constants.clawIntake.kD);
 
-        anglemotorConfig = new TalonFXconfiguration()
-        angleMotorConfig.MotorOutput.NeutralMode = NeutralModeValue.break
-        anglemotor.getConfiguration.apply(angleMotorConfig)
+        angleMotorConfig = new SparkMaxConfig()
+        angleMotorConfig.MotorOutput.NeutralMode = NeutralModeValue.brake
+        // angleMotor.getConfiguration.apply(angleMotorConfig)
+        angleMotor.configure(angleMotorConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
 
-        shootermotorConfig = new TalonFXconfiguration()
+        shooterMotorConfig = new SparkMaxConfig()
         shooterMotorConfig.MotorOutput.NeutralMode = NeutralModeValue.angleConstants
-        shootermotor.getConfiguration.apply(shooterMotorConfig)
-
-
+        // shooterMotor.getConfiguration.apply(shooterMotorConfig)
+        shooterMotor.configure(angleMotorConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
         
         private Command shooterStart(){
-            Return this.run((0) -> shooter.set(shooterConstants.SHOOTER_MOTOR));
+            return this.run((0) -> shooter.set(shooterConstants.SHOOTER_MOTOR));
         }
         
         private Command shooterStop(){
-            Return this.run(shooter.set(shooterConstants.SHOOTER_MOTOR) -> (0));
+            return this.runOnce(shooter.set(shooterConstants.SHOOTER_MOTOR) -> (0));
         }
 
         private Command setAngle(){
-            Return this.run(() -> angleMotor.set(angleConstants.ANGLE_MOTOR));
+            return this.run(() -> angleMotor.set(angleConstants.ANGLE_MOTOR));
         }
 
-        Override
+        @Overrides
         public void periodic() {
         }
     }
