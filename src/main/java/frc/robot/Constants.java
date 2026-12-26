@@ -39,4 +39,9 @@ public final class Constants {
     public static final double CLAW_OPEN_SPEED = 0.1;
     public static final double CLAW_CLOSE_SPEED = -0.1;
   }
+
+  public static class FootballIntakeConstants {
+    public static final double horizontalMotorSpeed = 0.1;
+    public static final double verticalMotorSpeed = 0.2;
+  }
 }

@@ -9,11 +9,13 @@ import frc.robot.subsystems.clawIntake;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
+import frc.robot.subsystems.FootballIntake;
 
 public class RobotContainer {
   private final ExampleSubsystem m_exampleSubsystem = new ExampleSubsystem();
   private final CommandXboxController m_driverController = new CommandXboxController(OperatorConstants.kDriverControllerPort);
   private final clawIntake clawIntake = new clawIntake();
+  private final FootballIntake footballIntake = new FootballIntake();
   private final Claw claw = new Claw();
   private final CommandXboxController operJoy = new CommandXboxController(0);
 
@@ -30,9 +32,12 @@ public class RobotContainer {
     operJoy.rightBumper().onTrue(clawIntake.setCloseCmd());
     operJoy.start().onTrue(clawIntake.stopClawCmd());
 
-  operJoy.povRight().whileTrue(claw.openCmd()).onFalse(claw.stopCmd());
-  operJoy.povLeft().whileTrue(claw.closeCmd()).onFalse(claw.stopCmd());
+    operJoy.povRight().whileTrue(claw.openCmd()).onFalse(claw.stopCmd());
+    operJoy.povLeft().whileTrue(claw.closeCmd()).onFalse(claw.stopCmd());
     operJoy.start().onTrue(claw.stopCmd());
+
+    operJoy.b().whileTrue(footballIntake.runFootballIntakeCMD()).whileFalse(footballIntake.stopFootballIntakeCMD());
+    operJoy.a().whileTrue(footballIntake.reverseFootballIntakeCMD()).whileFalse(footballIntake.stopFootballIntakeCMD());
   }
 
   public Command getAutonomousCommand() {
