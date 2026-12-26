@@ -23,7 +23,7 @@ public class clawIntake extends SubsystemBase{
 
     public clawIntake(){
         //Add ports and channel
-        absoluteEncoder = new DutyCycleEncoder();
+        absoluteEncoder = new DutyCycleEncoder(0);
         mainMotor = new SparkMax(Ports.clawIntake.port, SparkLowLevel.MotorType.kBrushless);
         PID = new PIDController(Constants.clawIntake.kP, Constants.clawIntake.kI, Constants.clawIntake.kD);
 
@@ -47,13 +47,13 @@ public class clawIntake extends SubsystemBase{
             mainMotor.set(-Constants.clawIntake.mainMotorSpeed);
     }
 
-    public void setOpenPID(double setpoint){
-        mainMotor.setVoltage(pid.calculate(mainMotor.getPosition().getValueAsDouble(), setpoint));
-    }
+    // public void setOpenPID(double setpoint){
+    //     mainMotor.setVoltage(pid.calculate(mainMotor.getPosition().getValueAsDouble(), setpoint));
+    // }
 
-    public void setClosePID(double setpoint){
-        mainMotor.setVoltage(pid.calculate(main.getPosition().getValueAsDouble(), setpoint));
-    }
+    // public void setClosePID(double setpoint){
+    //     mainMotor.setVoltage(pid.calculate(main.getPosition().getValueAsDouble(), setpoint));
+    // }
 
     //set open method as a command
     public Command setOpenCmd(){
@@ -70,6 +70,6 @@ public class clawIntake extends SubsystemBase{
 
     @Override
     public void periodic(){
-        SmartDashboard.putNumber("Encoder position ", absoluteEncoder.get())
+        SmartDashboard.putNumber("Encoder position ", absoluteEncoder.get());
     }
 }
