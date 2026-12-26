@@ -1,39 +1,41 @@
-// Copyright (c) FIRST and other WPILib contributors.
-// Open Source Software; you can modify and/or share it under the terms of
-// the WPILib BSD license file in the root directory of this project.
-
 package frc.robot;
 
 import frc.robot.Constants.OperatorConstants;
 import frc.robot.commands.Autos;
 import frc.robot.commands.ExampleCommand;
+import frc.robot.subsystems.Claw;
 import frc.robot.subsystems.ExampleSubsystem;
+import frc.robot.subsystems.clawIntake;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 
-
 public class RobotContainer {
-    
-    private final Claw claw = new Claw(); 
-    
-    private final CommandXboxController operJoy =
-        new CommandXboxController(OperatorConstants.OPERATOR_PORT);
-  
-    private final CommandXboxController m_driverController =
-        new CommandXboxController(Constants.IntakeConstants.kDriverControllerPort);
-  
-    public RobotContainer() {
-      configureBindings();
-    }
+  private final ExampleSubsystem m_exampleSubsystem = new ExampleSubsystem();
+  private final CommandXboxController m_driverController = new CommandXboxController(OperatorConstants.kDriverControllerPort);
+  private final clawIntake clawIntake = new clawIntake();
+  private final Claw claw = new Claw();
+  private final CommandXboxController operJoy = new CommandXboxController(0);
 
-    private void configureBindings() {
+  public RobotContainer() {
+    configureBindings();
+  }
 
-        operJoy.povRight().whileTrue(claw.openCmd());
-        operJoy.povLeft().whileTrue(claw.closeCmd());
-        operJoy.start().onTrue(claw.stopCmd());
+  private void configureBindings() {
+    new Trigger(m_exampleSubsystem::exampleCondition)
+        .onTrue(new ExampleCommand(m_exampleSubsystem));
+    m_driverController.b().whileTrue(m_exampleSubsystem.exampleMethodCommand());
 
-    }
+    operJoy.leftBumper().onTrue(clawIntake.setOpenCmd());
+    operJoy.rightBumper().onTrue(clawIntake.setCloseCmd());
+    operJoy.start().onTrue(clawIntake.stopClawCmd());
 
+  operJoy.povRight().whileTrue(claw.openCmd()).onFalse(claw.stopCmd());
+  operJoy.povLeft().whileTrue(claw.closeCmd()).onFalse(claw.stopCmd());
+    operJoy.start().onTrue(claw.stopCmd());
+  }
+
+  public Command getAutonomousCommand() {
+    return Autos.exampleAuto(m_exampleSubsystem);
+  }
 }
-    
