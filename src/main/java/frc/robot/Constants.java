@@ -15,6 +15,15 @@ package frc.robot;
 public final class Constants {
   public static class OperatorConstants {
     public static final int kDriverControllerPort = 0;
+
+    public static final int shootermotor = 3;
+    public static final int anglemotor = 3;
+
+    public static final double kP = 0.5;
+    public static final double kI = 0.3;
+    public static final double kD = 0.2;
+    public static final double shooterSpeed = 0.0;
+    public static final double angleSpeed = 0.0;
   }
 
   public static class clawIntake{
