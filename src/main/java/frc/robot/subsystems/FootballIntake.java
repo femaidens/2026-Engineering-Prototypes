@@ -1,61 +1,35 @@
 package frc.robot.subsystems;
 
-import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import com.revrobotics.spark.SparkMax;
+import com.revrobotics.spark.SparkLowLevel;
+import com.revrobotics.spark.SparkBase.PersistMode;
+import com.revrobotics.spark.SparkBase.ResetMode;
+import com.revrobotics.spark.config.SparkMaxConfig;
+import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 import edu.wpi.first.wpilibj2.command.Command;
-import frc.robot.Constants;
-import frc.robot.ports.Ports;
-import frc.robot.RobotContainer;
-
-import com.ctre.phoenix6.configs.SparkMaxConfiguration;
-import com.ctre.phoenix6.hardware.SparkMax;
-import com.ctre.phoenix6.signals.NeutralModeValue;
-
-
+import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import frc.robot.Constants.FootballIntakeConstants;
+import frc.robot.Ports;
 
 public class FootballIntake extends SubsystemBase {
-
-    private final SparkMax horizontalMotor;
-    private final SparkMax verticalMotor;
-    private final SparkMaxConfiguration horizontalMotorConfig = new SparkMaxConfiguration();
-    private final SparkMaxConfiguration verticalMotorConfig = new SparkMaxConfiguration();
+    private final SparkMax horizontalMotor = new SparkMax(Ports.HORIZONTAL_MOTOR_PORT, SparkLowLevel.MotorType.kBrushless);
+    private final SparkMax verticalMotor = new SparkMax(Ports.VERTICAL_MOTOR_PORT, SparkLowLevel.MotorType.kBrushless);
 
     public FootballIntake() {
-        horizontalMotor = new SparkMax(Ports.FootballIntake.HORIZONTAL_MOTOR, SparkLowLevel.MotorType.kBrushless);
-        verticalMotor = new SparkMax(Ports.FootballIntake.VERTICAL_MOTOR, SparkLowLevel.MotorType.kBrushless);
-        // configureSparkMaxMotor (horizontalMotor, NeutralModeValue.Coast);
-        // configureSparkMaxMotor (verticalMotor, NeutralModeValue.Coast );
-        horizontalMotorConfig = new SparkMaxConfig();
-        horizontalMotor.idleMode(IdleMode.kCoast);
-        horizontalMotor.configure(horizontalMotorConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
-
-        verticalMotorConfig = new SparkMaxConfig();
-        verticalMotor.idleMode(IdleMode.kCoast);
-        verticalMotor.configure(verticalMotorConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
-
-    }
-    // public static void configureSparkMaxMotor(SparkMax motor,  NeutralModeValue mode) {
-    //     SparkMaxConfiguration config = new SparkMaxConfiguration();
-    //     config.MotorOutput.NeutralMode = mode;
-    //     motor.getConfigurator().apply(config);
-    // }
-
-    public  void runFootballIntake() {
-        horizontalMotor.set(Constants.FootballIntakeConstants.horizontalMotorSpeed);
-        verticalMotor.set(Constants.FootballIntakeConstants.verticalMotorSpeed);
+        SparkMaxConfig config = new SparkMaxConfig();
+        config.idleMode(IdleMode.kCoast);
+        horizontalMotor.configure(config, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
+        verticalMotor.configure(config, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
     }
 
-    public Command runFootballIntakeCMD(){
-        return this.run (() -> runFootballIntake());
+    public void runFootballIntake() {
+        horizontalMotor.set(FootballIntakeConstants.horizontalMotorSpeed);
+        verticalMotor.set(FootballIntakeConstants.verticalMotorSpeed);
     }
 
-    public  void reverseFootballIntake() {
-        horizontalMotor.set(-Constants.FootballIntakeConstants.horizontalMotorSpeed);
-        verticalMotor.set(-Constants.FootballIntakeConstants.verticalMotorSpeed);
-    
-    }
-    public Command reverseFootballIntakeCMD() {
-        return this.run (() -> reverseFootballIntake());
-
+    public void reverseFootballIntake() {
+        horizontalMotor.set(-FootballIntakeConstants.horizontalMotorSpeed);
+        verticalMotor.set(-FootballIntakeConstants.verticalMotorSpeed);
     }
 
     public void stopFootballIntake() {
@@ -63,7 +37,15 @@ public class FootballIntake extends SubsystemBase {
         verticalMotor.set(0.0);
     }
 
+    public Command runFootballIntakeCMD() {
+        return this.run(() -> runFootballIntake());
+    }
+
+    public Command reverseFootballIntakeCMD() {
+        return this.run(() -> reverseFootballIntake());
+    }
+
     public Command stopFootballIntakeCMD() {
-        return this.run (()-> stopFootballIntake());
+        return this.run(() -> stopFootballIntake());
     }
 }
